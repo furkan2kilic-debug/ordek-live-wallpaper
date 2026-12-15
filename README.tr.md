@@ -66,7 +66,11 @@
 
 ## Kurulum
 
-Henüz hazır bir sürüm yayımlanmadı. Aşağıdaki adımlarla kaynaktan derleyebilirsin.
+1. [Son sürümden](https://github.com/furkan2kilic-debug/ordek-live-wallpaper/releases/latest) **`OrdekLiveWallpaper-v1.0.0-win-x64.zip`** dosyasını indir.
+2. İstediğin bir klasöre çıkar (örneğin `Belgeler\Ordek Live Wallpaper`). İki WebView2 DLL'i exe'nin yanında kalmalı. Ayarlar ve indirilen duvar kağıtları bu klasöre kaydedilir.
+3. `OrdekWallpaper.exe`'yi çalıştır: galeri açılır, bir duvar kağıdı seçip **İndir ve kullan**'a bas.
+
+Windows 10 ya da 11 gerekir (.NET Framework 4.8 Windows'ta zaten var). Exe dijital olarak imzalı olmadığı için Windows SmartScreen ilk açılışta uyarabilir: **Ek bilgi → Yine de çalıştır**'a tıkla.
 
 Web duvar kağıtları için [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) gerekir; Windows 11'de zaten yüklüdür.
 

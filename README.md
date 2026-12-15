@@ -64,7 +64,11 @@
 
 ## Install
 
-There is no prebuilt release yet. Build it from source (below).
+1. Download **`OrdekLiveWallpaper-v1.0.0-win-x64.zip`** from the [latest release](https://github.com/furkan2kilic-debug/ordek-live-wallpaper/releases/latest).
+2. Extract it to a folder of your choice (for example `Documents\Ordek Live Wallpaper`). Keep the two WebView2 DLLs next to the exe. Settings and downloaded wallpapers are saved in that folder.
+3. Run `OrdekWallpaper.exe`: the gallery opens, pick a wallpaper and press **Download and use**.
+
+Requires Windows 10 or 11 (.NET Framework 4.8 is already part of Windows). The exe isn't code-signed, so Windows SmartScreen may warn on first run: click **More info → Run anyway**.
 
 Web wallpapers need the [WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/), which comes with Windows 11.
 
