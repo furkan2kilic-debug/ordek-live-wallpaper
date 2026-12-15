@@ -1,0 +1,149 @@
+Performans ve pil	Performance and battery
+Tam ekranda duraklat	Pause in full screen
+Oyun ya da tam ekran uygulama açılınca durur, 4 saniye sonra bellekten de atılır.	Pauses when a game or full-screen app opens, and is unloaded from memory after 4 seconds.
+Masaüstü görünmüyorken	When the desktop isn't visible
+FPS düşürme yalnızca web duvar kağıtlarında olur; videolar o durumda duraklar.	Lowering FPS only applies to web wallpapers; videos pause instead.
+Oynatmaya devam et	Keep playing
+Pencere ekranı kaplayınca duraklat	Pause when a window covers the screen
+Başka pencere öndeyken duraklat	Pause when another window is in front
+Başka pencere öndeyken FPS'i düşür	Lower FPS when another window is in front
+Pildeyken duraklat	Pause on battery
+Bilgisayar prize takılı değilken durur.	Pauses while the computer is unplugged.
+Görünüm	Appearance
+Ölçeklendirme	Scaling
+Duvar kağıdı ekranla aynı oranda değilse ne olacağını belirler. Web sayfaları hep tüm ekranı kullanır.	Decides what happens when the wallpaper's aspect ratio differs from the screen. Web pages always use the full screen.
+Doldur	Fill
+Sığdır	Fit
+Esnet	Stretch
+Ortala	Center
+Duvar kağıdı sesi	Wallpaper sound
+Ses seviyesi	Volume
+Tam ekranda sesi kıs	Lower volume in full screen
+Tam ekran uygulama açıkken ses beşte birine iner (tam ekranda duraklatma kapalıysa).	Volume drops to one fifth while a full-screen app is open (if pausing in full screen is off).
+Monitörler	Monitors
+Kullanım	Mode
+“Ayrı ayrı” seçiliyken galeriden seçtiğin duvar kağıdı aşağıdaki monitöre uygulanır.	With “Separately” selected, the wallpaper you pick in the gallery goes to the monitor below.
+Seçili monitör	Selected monitor
+Tüm monitörlere ayrı ayrı	Separately on every monitor
+Tüm monitörlere yay	Span across all monitors
+Monitör	Monitor
+Şu an tek monitör bağlı.	Only one monitor is connected.
+Monitör 	Monitor
+Slayt gösterisi	Slideshow
+İndirilenler arasında otomatik geç	Cycle through downloads automatically
+En az iki indirilmiş duvar kağıdı gerekir.	Needs at least two downloaded wallpapers.
+Geçiş süresi	Interval
+1 gün	1 day
+Karışık sırayla	Shuffle
+Boyut hesaplanıyor…	Calculating size…
+Klasörü aç	Open folder
+Önbelleği temizle	Clear cache
+Galeri	Gallery
+Pixabay anahtarı	Pixabay key
+İsteğe bağlı. Girersen galeriye Pixabay videoları da eklenir. Ücretsiz anahtar: pixabay.com/api/docs	Optional. With a key, Pixabay videos are added to the gallery. Get a free key at pixabay.com/api/docs
+Sistem	System
+Windows ile başlat	Start with Windows
+Bilgisayar açılınca pencere göstermeden tepside başlar.	Starts in the tray without a window when the computer starts.
+Değiştirilemedi: 	Could not change:
+Görsel arşiv	Image archive
+İndirilen her duvar kağıdını masaüstündeki “Görsel Arşiv” klasörüne de kopyalar. Buradan silsen de arşivde kalır.	Also copies every downloaded wallpaper to the “Görsel Arşiv” folder on the desktop. It stays there even if you delete it here.
+İndirme klasörü	Download folder
+Videolar “videolar”, web duvar kağıtları “weblar” klasöründe durur. Önbelleği temizlemek bunları silmez.	Videos are kept in “videolar” and web wallpapers in “weblar”. Clearing the cache doesn't delete them.
+İndirilenler: 	Downloads:
+ MB · Önbellek: 	 MB · Cache:
+Boyut okunamadı.	Could not read size.
+Önbellek temizlendi. Kapak resimleri gerektikçe yeniden indirilecek.	Cache cleared. Thumbnails will be downloaded again as needed.
+ dosya kullanımda olduğu için silinemedi.	 files could not be deleted because they are in use.
+GitHub saatlik sınırı doldu, biraz sonra yeniden dene.	GitHub's hourly limit was reached, try again a bit later.
+Bu duvar kağıdı çok büyük.	This wallpaper is too large.
+Duvar kağıdının ana dosyası eksik.	The wallpaper's main file is missing.
+Bağlantı yanıt vermiyor.	The connection isn't responding.
+İndirme yarım kaldı.	The download was interrupted.
+Doğa ve Manzara	Nature and Landscape
+Uzay	Space
+Bilim Kurgu	Sci-Fi
+Film ve Dizi	Film and TV
+Süper Kahramanlar	Superheroes
+Araçlar	Vehicles
+Hayvanlar	Animals
+Soyut	Abstract
+Piksel Sanatı	Pixel Art
+Spor	Sports
+Müzik	Music
+Şehirler	Cities
+Karanlık ve Korku	Dark and Horror
+Yaşam	Lifestyle
+Oyun	Games
+Fantastik	Fantasy
+İndirilenler	Downloads
+Ayarlar	Settings
+Bilgisayardan ekle…	Add from computer…
+Duvar kağıdını kapat	Turn off wallpaper
+Hareketli duvar kağıdı kapatıldı. Yeniden açmak için bir duvar kağıdı seç.	The live wallpaper is off. Pick a wallpaper to turn it back on.
+Ara (örnek: araba, kedi, uzay)	Search (for example: car, cat, space)
+Ara:	Search:
+Galeriyi yenile	Refresh gallery
+Yetişkin içeriği göster	Show adult content
+Yetişkinlere yönelik duvar kağıtları da gösterilecek. 18 yaşından büyük müsün?	Wallpapers for adults will also be shown. Are you over 18?
+‹ Önceki	‹ Previous
+Sonraki ›	Next ›
+Kaynaklar ⓘ	Sources ⓘ
+Videolar: Sucrose Store (github.com/Taiizor/Store), MoeWalls, MotionBGs ve Pixabay (pixabay.com)	Videos: Sucrose Store (github.com/Taiizor/Store), MoeWalls, MotionBGs and Pixabay (pixabay.com)
+İndirme sürüyor. Pencereyi kapatırsan iptal olur. Kapatılsın mı?	A download is in progress. Closing the window cancels it. Close anyway?
+Tüm kategoriler	All categories
+İnteraktif web	Interactive web
+Henüz indirilmiş duvar kağıdı yok.	No downloaded wallpapers yet.
+Galeri yükleniyor…	Loading gallery…
+Sonuç bulunamadı.	No results.
+Kendi videon	Your own video
+Sil	Delete
+İndiriliyor	Downloading
+(iptal)	(cancel)
+ indiriliyor: 	 downloading:
+ indirildi.	 downloaded.
+Kullanılıyor ✓	In use ✓
+Kullan	Use
+İndir ve kullan	Download and use
+Resim yüklenemedi	Image could not load
+İndirme iptal edildi.	Download canceled.
+İndirilemedi: 	Could not download:
+Duvar kağıdı ayarlandı: 	Wallpaper set:
+Ayar kaydedilemedi: 	Could not save setting:
+Duvar kağıdı olacak videoyu veya resmi seç	Choose a video or image for the wallpaper
+Video ve resim|*.mp4;*.webm;*.m4v;*.mov;*.wmv;*.gif;*.jpg;*.jpeg;*.png;*.bmp|Web sayfası|*.html;*.htm	Video and image|*.mp4;*.webm;*.m4v;*.mov;*.wmv;*.gif;*.jpg;*.jpeg;*.png;*.bmp|Web page|*.html;*.htm
+Bu sayfanın kodu çalışacak ve bulunduğu klasördeki dosyaları okuyabilecek. Yalnızca güvendiğin bir sayfaysa devam et. Devam edilsin mi?	This page's code will run and can read files in its folder. Only continue if you trust the page. Continue?
+Bu duvar kağıdı kullanılıyor. Önce başka birini seç.	This wallpaper is in use. Pick another one first.
+Silinemedi: 	Could not delete:
+Galeri denetleniyor…	Checking gallery…
+Galeri yenileniyor… 	Refreshing gallery…
+ yeni duvar kağıdı eklendi.	 new wallpapers added.
+Galeri güncel.	The gallery is up to date.
+Galeri yenilenemedi: 	Could not refresh gallery:
+Mağaza çok sık istendi, bir dakika sonra yeniden dene.	Too many requests, try again in a minute.
+Pixabay anahtarı geçersiz.	The Pixabay key is invalid.
+Mağaza şu an erişime izin vermiyor.	The source isn't allowing access right now.
+bunun 1080p sürümü yok.	there is no 1080p version of this.
+indirme bağlantısı bulunamadı.	download link not found.
+inen dosya video değil.	the downloaded file isn't a video.
+bu video Windows'un oynatamadığı parçalı (DASH) biçimde. Çevirmek için ffmpeg gerekli: 'winget install Gyan.FFmpeg'	this video is in a fragmented (DASH) format Windows can't play. Converting it needs ffmpeg: 'winget install Gyan.FFmpeg'
+DASH video çevrilemedi: 	DASH video could not be converted:
+Yükleniyor…	Loading…
+Sayfa 	Page
+Galeriye bağlanılamadı. İnternetini kontrol et.	Could not connect to the gallery. Check your internet connection.
+Yeniden dene	Try again
+Video oynatılamadı (kod 	Video could not be played (code
+Duvar kağıdı açılamadı: 	Wallpaper could not be opened:
+Aç	Open
+Duvar Kağıdını Duraklat	Pause Wallpaper
+Sesi Aç	Unmute
+Sonraki Duvar Kağıdı	Next Wallpaper
+Çıkış	Exit
+Sesi Kapat	Mute
+Duvar Kağıdını Devam Ettir	Resume Wallpaper
+Web duvar kağıdı durdu.	The web wallpaper stopped.
+WebView2 bulunamadı.	WebView2 not found.
+Web motoru başlatılamadı: 	The web engine could not start:
+Dil	Language
+Otomatik	Automatic
+Dil değişikliği program yeniden başlayınca uygulanır.	The language changes after the app restarts.
+Şimdi yeniden başlat	Restart now

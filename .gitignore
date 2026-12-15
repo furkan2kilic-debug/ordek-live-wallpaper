@@ -1,0 +1,19 @@
+# derlenen dosyalar ve indirilen WebView2 DLL'leri
+*.exe
+*.dll
+kaynak/Dil.cs
+# kisisel ayarlar, indirilen duvar kagitlari, onbellek
+*.json
+videolar/
+weblar/
+kapaklar/
+webveri/
+web/
+magaza-onbellek/
+dash-yedek/
+*-oncesi/
+kayit.txt
+arsivlenen.txt
+phonebox/onbellek/
+phonebox/kayit.txt
+phonebox/son.txt
