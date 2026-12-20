@@ -31,8 +31,9 @@ public class Ayar
     public string dil { get; set; }           // arayuz dili: "" Windows'un dili, "tr" ya da "en" (Dil.cs)
     public string pixabay { get; set; }       // kullanicinin kendi ucretsiz Pixabay anahtari
     public bool arsiv { get; set; }           // indirilenleri masaustundeki Gorsel Arsiv klasorune de kopyala
+    public List<string> favoriler { get; set; } // yildizlanan duvar kagitlarinin adresleri
 
-    public Ayar() { acik = true; tamEkranDur = true; odak = "kapla"; pildeDur = true; sesDuzeyi = 50; tamEkranKis = true; olcek = "doldur"; ekranModu = "tek"; slaytDk = 15; arsiv = true; ekranVideolari = new Dictionary<string, string>(); }
+    public Ayar() { acik = true; tamEkranDur = true; odak = "kapla"; pildeDur = true; sesDuzeyi = 50; tamEkranKis = true; olcek = "doldur"; ekranModu = "tek"; slaytDk = 15; arsiv = true; ekranVideolari = new Dictionary<string, string>(); favoriler = new List<string>(); }
 
     public static string Klasor { get { return AppDomain.CurrentDomain.BaseDirectory; } }
     public static string Yol { get { return Path.Combine(Klasor, "ayar.json"); } }
@@ -44,7 +45,7 @@ public class Ayar
             {
                 if (!File.Exists(Yol)) return new Ayar();
                 var a = new JavaScriptSerializer().Deserialize<Ayar>(File.ReadAllText(Yol, Encoding.UTF8)) ?? new Ayar();
-                if (a.ekranVideolari == null) a.ekranVideolari = new Dictionary<string, string>(); a.sesDuzeyi = Math.Max(0, Math.Min(100, a.sesDuzeyi)); a.slaytDk = Math.Max(1, a.slaytDk); return a;
+                if (a.ekranVideolari == null) a.ekranVideolari = new Dictionary<string, string>(); if (a.favoriler == null) a.favoriler = new List<string>(); a.sesDuzeyi = Math.Max(0, Math.Min(100, a.sesDuzeyi)); a.slaytDk = Math.Max(1, a.slaytDk); return a;
             }
             catch (IOException) { Thread.Sleep(50); }
             catch (ArgumentException) { break; }
@@ -85,7 +86,7 @@ public class Ayar
     public static List<string> Indirilenler()
     {
         var l = new List<string>();
-        if (Directory.Exists(VideoKlasoru)) l.AddRange(new DirectoryInfo(VideoKlasoru).GetFiles().Where(f => Tur(f.Name, ".mp4", ".webm", ".gif", ".m4v", ".mov", ".wmv")).OrderByDescending(f => f.LastWriteTime).Select(f => f.FullName));
+        if (Directory.Exists(VideoKlasoru)) l.AddRange(new DirectoryInfo(VideoKlasoru).GetFiles().Where(f => Tur(f.Name, ".mp4", ".webm", ".gif", ".m4v", ".mov", ".wmv", ".jpg", ".jpeg", ".png")).OrderByDescending(f => f.LastWriteTime).Select(f => f.FullName));
         if (Directory.Exists(WebKlasoru)) foreach (var d in Directory.GetDirectories(WebKlasoru)) { var a = Path.Combine(d, "_ana.txt"); if (!File.Exists(a)) continue; var y = Path.Combine(d, Path.GetFileName(File.ReadAllText(a).Trim())); if (File.Exists(y)) l.Add(y); }
         return l;
     }

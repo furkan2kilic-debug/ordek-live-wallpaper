@@ -5,7 +5,7 @@
 <h1 align="center">Ördek Live Wallpaper</h1>
 
 <p align="center">
-  Windows 10/11'de masaüstü simgelerinin arkasında video ve web duvar kağıtları, tek bir birleşik galeriyle
+  Windows 10/11'de masaüstü simgelerinin arkasında video, web ve resim duvar kağıtları, cam görünümlü bir galeriyle
 </p>
 
 <p align="center">
@@ -24,8 +24,13 @@
 ## Ekran görüntüleri
 
 <p align="center">
-  <img src="docs/gallery.png" alt="Birleşik galeri"><br>
-  <sub>Bütün kaynaklar tek galeride, ortak kategoriler ve aramayla</sub>
+  <img src="docs/gallery.png" alt="Hareketli duvar kağıtları"><br>
+  <sub>Hareketli duvar kağıtları: bütün video kaynakları tek galeride; ortak kategoriler, arama, favoriler ve önizleme paneli</sub>
+</p>
+
+<p align="center">
+  <img src="docs/static.png" alt="Düz duvar kağıtları"><br>
+  <sub>Wallhaven'dan düz duvar kağıtları, hızlı filtrelerle</sub>
 </p>
 
 <p align="center">
@@ -39,12 +44,15 @@
 
 **🎬 Oynatma**
 - Videolar donanım hızlandırmalı olarak Windows Media Foundation ile oynar
-- Web duvar kağıtları (HTML, `.webm`, `.gif`) WebView2 ile çalışır; WebView2 yalnızca gerektiğinde açılır
+- Web duvar kağıtları (HTML, `.webm`, `.gif`) ve resimler WebView2 ile çalışır; WebView2 yalnızca gerektiğinde açılır
 - Parçalı "DASH" MP4'ler, [ffmpeg](https://ffmpeg.org) kuruluysa kayıpsız dönüştürülür (`winget install Gyan.FFmpeg`)
 
 **🖼️ Galeri**
-- Birden çok ücretsiz kaynağı tek listede birleştiren tek bir **Galeri** sekmesi: ortak kategoriler ve tek arama kutusu (Türkçe aramalar İngilizceye çevrilir)
+- Windows 11'de cam görünümlü pencere (Acrylic), yan menü, pencereye göre dolan kart ızgarası ve masaüstünde ne olduğunu da gösteren önizleme paneli
+- Birden çok ücretsiz video kaynağını tek listede birleştiren **Hareketli** sekmesi: ortak kategoriler ve tek arama kutusu (Türkçe aramalar İngilizceye çevrilir)
 - Videolar en fazla 1080p
+- [Wallhaven](https://wallhaven.cc)'dan yüksek çözünürlüklü resimlerle **Düz** sekmesi (yalnızca güvenli içerik, en az 1920×1080, 16:9 ve 16:10); Anime, Manzara, Uzay, Arabalar gibi hızlı filtreler
+- Beğendiğin duvar kağıdını yıldızla **Favoriler**'e ekle
 - İsteğe bağlı: Ayarlar'a kendi ücretsiz Pixabay anahtarını girersen Pixabay videoları da eklenir
 - **İndirilenler** sekmesi; silinen dosyalar Geri Dönüşüm Kutusu'na gider
 - Kendi video, resim, GIF ya da HTML sayfan için **Bilgisayardan ekle…**
@@ -66,7 +74,7 @@
 
 ## Kurulum
 
-1. [Son sürümden](https://github.com/furkan2kilic-debug/ordek-live-wallpaper/releases/latest) **`OrdekLiveWallpaper-v1.0.0-win-x64.zip`** dosyasını indir.
+1. [Son sürümden](https://github.com/furkan2kilic-debug/ordek-live-wallpaper/releases/latest) **`OrdekLiveWallpaper-v1.1.0-win-x64.zip`** dosyasını indir.
 2. İstediğin bir klasöre çıkar (örneğin `Belgeler\Ordek Live Wallpaper`). İki WebView2 DLL'i exe'nin yanında kalmalı. Ayarlar ve indirilen duvar kağıtları bu klasöre kaydedilir.
 3. `OrdekWallpaper.exe`'yi çalıştır: galeri açılır, bir duvar kağıdı seçip **İndir ve kullan**'a bas.
 
@@ -129,7 +137,7 @@ Teşekkürler:
 
 - Duvar kağıdının eşlendiği **PhoneBox**'a: bu düzenin telefon tarafı onun sayesinde var.
 - Galerinin büyük kısmını oluşturan [Sucrose](https://github.com/Taiizor/Sucrose) ve [duvar kağıdı mağazasına](https://github.com/Taiizor/Store).
-- Ücretsiz duvar kağıtları ve videoları için [MoeWalls](https://moewalls.com), [MotionBGs](https://motionbgs.com) ve [Pixabay](https://pixabay.com)'e. Pixabay API koşulları gereği galeride bir **Kaynaklar** notu gösterilir.
+- Ücretsiz duvar kağıtları, videoları ve resimleri için [MoeWalls](https://moewalls.com), [MotionBGs](https://motionbgs.com), [Pixabay](https://pixabay.com) ve [Wallhaven](https://wallhaven.cc)'a. Pixabay API koşulları gereği galeride bir **Kaynaklar** notu gösterilir.
 - Microsoft [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) ve [FFmpeg](https://ffmpeg.org)'e.
 
 ## Yasal uyarı

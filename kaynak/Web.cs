@@ -19,7 +19,7 @@ class Web
     // requestAnimationFrame'i gerektiginde saniyede 10 kareye indirir
     const string FpsKodu = @"(function(){var r=window.requestAnimationFrame.bind(window),y=false,son=0,no=0,b={};window.__ordekYavas=function(v){y=v};
 window.requestAnimationFrame=function(f){var n=++no;b[n]=1;function d(t){if(!b[n])return;if(y&&t!==son&&t-son<100){r(d);return}son=t;delete b[n];f(t)}r(d);return n};window.cancelAnimationFrame=function(n){delete b[n]};})();";
-    const string SariciKodu = "<!doctype html><meta charset=utf-8><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}video,img{width:100vw;height:100vh;display:block}</style><body><script>var p=new URLSearchParams(location.search),d=p.get('d'),e=document.createElement(/\\.gif$/i.test(d)?'img':'video');e.id='o';e.style.objectFit=p.get('f');if(e.tagName==='VIDEO'){e.loop=true;e.autoplay=true;e.muted=true}e.src='https://duvar.example/'+encodeURIComponent(d);document.body.appendChild(e)</script>";
+    const string SariciKodu = "<!doctype html><meta charset=utf-8><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}video,img{width:100vw;height:100vh;display:block}</style><body><script>var p=new URLSearchParams(location.search),d=p.get('d'),e=document.createElement(/\\.(gif|jpe?g|png|bmp|webp)$/i.test(d)?'img':'video');e.id='o';e.style.objectFit=p.get('f');if(e.tagName==='VIDEO'){e.loop=true;e.autoplay=true;e.muted=true}e.src='https://duvar.example/'+encodeURIComponent(d);document.body.appendChild(e)</script>";
 
     public Web(Control k, string dosya, string ol) { ui = k; olcek = ol; sayfa = Ayar.Sayfa(dosya); var t = Baslat(dosya); }
     static string Uyum(string o) { return o == "sigdir" ? "contain" : o == "esnet" ? "fill" : o == "ortala" ? "none" : "cover"; }

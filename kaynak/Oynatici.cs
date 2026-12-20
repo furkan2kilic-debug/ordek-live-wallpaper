@@ -125,8 +125,8 @@ class Yuzey : Form
             Bosalt(false); hatali = null; yuklenen = dosya; olcek = ol; sesli = s; Win.ShowWindow(Handle, 8);
             try
             {
-                if (Ayar.Resim(dosya)) { using (var m = new MemoryStream(File.ReadAllBytes(dosya))) using (var b = Image.FromStream(m)) resim = new Bitmap(b); ResimCiz(); }
-                else if (esnek || Ayar.WebMotoru(dosya)) { esnekWeb = esnek; web = new Web(this, dosya, ol); web.Hata = HataVer; }
+                // Resimler de web motoruyla: UpdateLayeredWindow ile cizim guncel Windows 11'de masaustu katmaninda gorunmuyor (2026-12-20)
+                if (esnek || Ayar.WebMotoru(dosya) || Ayar.Resim(dosya)) { esnekWeb = esnek; web = new Web(this, dosya, ol); web.Hata = HataVer; }
                 else { cam = new Cam { Bounds = ClientRectangle }; Controls.Add(cam); cam.CreateControl(); var ch = cam.Handle; motor = new Motor(cam, dosya, s); motor.Olcek = ol; motor.Hata = HataVer; }
             }
             catch (Exception e) { HataVer(L.T("Duvar kağıdı açılamadı: ") + e.Message); return; }

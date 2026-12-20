@@ -47,12 +47,35 @@ static class MagazaVeri
     static string Coz(string s) { return WebUtility.HtmlDecode(s ?? "").Trim(); }
     static string Kirp(string s) { return Regex.Replace(Coz(s), @"\s+live wallpaper$", "", RegexOptions.IgnoreCase); }
     static string Temiz(string s) { foreach (var c in Path.GetInvalidFileNameChars()) s = s.Replace(c, '_'); s = s.Trim().TrimEnd('.'); return s.Length > 100 ? s.Substring(0, 100).Trim() : s; }
-    public static string VideoYolu(Duvar d) { return Path.Combine(Ayar.VideoKlasoru, Temiz(d.m + " - " + d.n) + ".mp4"); }
+    public static string VideoYolu(Duvar d) { return Path.Combine(Ayar.VideoKlasoru, Temiz(d.m + " - " + d.n) + (d.m == Wallhaven ? DuzUzanti(d.u) : ".mp4")); }
+    // ---------- duz duvar kagitlari: Wallhaven'in resmi ucretsiz API'si (anahtarsiz, yalniz SFW) ----------
+    public const string Wallhaven = "Wallhaven";
+    public static readonly string[] TumAdlar = { "MoeWalls", "MotionBGs", "Pixabay", Wallhaven };
+    static string DuzUzanti(string u) { var e = Path.GetExtension(u ?? "").ToLowerInvariant(); return e == ".png" ? ".png" : ".jpg"; }
+    static bool ResimMi(string f) { var b = new byte[4]; using (var s = File.OpenRead(f)) if (s.Length < 10000 || s.Read(b, 0, 4) < 4) return false; return (b[0] == 0xFF && b[1] == 0xD8) || (b[0] == 0x89 && b[1] == 0x50 && b[2] == 0x4E && b[3] == 0x47); }
+    static string Ilk(string s) { return string.IsNullOrEmpty(s) ? s : char.ToUpperInvariant(s[0]) + s.Substring(1); }
+    // kat: "" hepsi, "anime" anime kategorisi, baska her sey arama kelimesi (genel kategoride)
+    static async Task<MagazaSayfa> WallhavenSayfa(string kat, string ara, int no)
+    {
+        var s = new MagazaSayfa(); string kategori = kat == "anime" ? "010" : kat == "" ? "110" : "100";
+        var sorgu = ((kat != "" && kat != "anime" ? kat : "") + " " + (ara ?? "")).Trim();
+        var p = "categories=" + kategori + "&purity=100&atleast=1920x1080&ratios=16x9,16x10&sorting=" + (sorgu != "" ? "relevance" : "favorites") + "&page=" + no + (sorgu != "" ? "&q=" + Uri.EscapeDataString(sorgu) : "");
+        var r = await Getir("https://wallhaven.cc/api/v1/search?" + p, 6, "wallhaven?" + p).ConfigureAwait(false); if (r[1] == "") return s;
+        var o = (Dictionary<string, object>)new JavaScriptSerializer { MaxJsonLength = 20000000 }.DeserializeObject(r[1]);
+        foreach (Dictionary<string, object> h in (object[])o["data"])
+        {
+            if (Convert.ToString(h["purity"]) != "sfw") continue; var id = Convert.ToString(h["id"]); var cozunurluk = Convert.ToString(h["resolution"]).Replace("x", "×");
+            var kucuk = (Dictionary<string, object>)h["thumbs"]; var tur = Convert.ToString(h["category"]) == "anime" ? "Anime" : L.T("Genel");
+            s.Liste.Add(new Duvar { m = Wallhaven, n = id, t = (sorgu != "" ? Ilk(sorgu) : tur) + " · " + id, y = cozunurluk, u = Convert.ToString(h["path"]), c = Convert.ToString(kucuk["large"]), v = "resim" + DuzUzanti(Convert.ToString(h["path"])) });
+        }
+        var meta = (Dictionary<string, object>)o["meta"]; s.Devam = no < Convert.ToInt32(meta["last_page"]); return s;
+    }
     public static string KapakYolu(Duvar d) { return Path.Combine(Ayar.Klasor, "kapaklar", Temiz(d.m + " - " + d.n) + ".jpg"); }
     static string Baslik(string slug) { var s = Regex.Replace(slug, "-live-wallpaper$", "").Replace('-', ' ').Trim(); return s == "" ? "Video" : char.ToUpperInvariant(s[0]) + s.Substring(1); }
 
     public static async Task<MagazaSayfa> Sayfa(string m, string kat, string ara, int no, string anahtar)
     {
+        if (m == Wallhaven) return await WallhavenSayfa(kat, ara, no).ConfigureAwait(false);
         var s = new MagazaSayfa(); var q = Uri.EscapeDataString(ara ?? "");
         if (m == "MoeWalls")
         {
@@ -95,6 +118,11 @@ static class MagazaVeri
     public static async Task Indir(Duvar d, string yol, Action<double, double> ilerle, CancellationToken iptal)
     {
         string adres = d.u;
+        if (d.m == Wallhaven)
+        {
+            var g = yol + ".kontrol"; try { await GaleriVeri.Indir(adres, g, ilerle, iptal).ConfigureAwait(false); if (!ResimMi(g)) throw new IOException(L.T("inen dosya resim değil.")); if (File.Exists(yol)) File.Delete(yol); File.Move(g, yol); } finally { if (File.Exists(g)) try { File.Delete(g); } catch (IOException) { } }
+            return;
+        }
         if (d.m == "MotionBGs") { var x = Regex.Match((await Al(d.u).ConfigureAwait(false))[1], "href=\"?(/dl/hd/\\d+)"); if (!x.Success) throw new IOException(L.T("bunun 1080p sürümü yok.")); adres = "https://motionbgs.com" + x.Groups[1].Value; }
         else if (d.m == "MoeWalls") { using (var r = await Http.GetAsync(d.u, iptal).ConfigureAwait(false)) { r.EnsureSuccessStatusCode(); var x = Regex.Match(await r.Content.ReadAsStringAsync().ConfigureAwait(false), "id=\"moe-download\"[^>]*data-url=\"([^\"]+)\""); if (!x.Success) throw new IOException(L.T("indirme bağlantısı bulunamadı.")); adres = "https://go.moewalls.com/download.php?video=" + Coz(x.Groups[1].Value); } }
         iptal.ThrowIfCancellationRequested(); var gecici = yol + ".kontrol"; try { await GaleriVeri.Indir(adres, gecici, ilerle, iptal).ConfigureAwait(false); if (!Saglam(gecici)) throw new IOException(L.T("inen dosya video değil.")); if (Dash(gecici)) DashCevir(gecici, iptal); if (File.Exists(yol)) File.Delete(yol); File.Move(gecici, yol); } finally { if (File.Exists(gecici)) try { File.Delete(gecici); } catch (IOException) { } }
@@ -161,7 +189,7 @@ partial class GaleriPencere
         new[] { L.T("Yaşam"), "Lifestyle", "lifestyle", "", "" } };
     const int YerelSayfa = 24;
 
-    string KatEtiket() { return kategori.SelectedItem == null ? "" : (string)((ComboBoxItem)kategori.SelectedItem).Tag; }
+    string KatEtiket() { if (ozelFiltre != null) return ozelFiltre; return kategori.SelectedItem == null ? "" : (string)((ComboBoxItem)kategori.SelectedItem).Tag; }
     static bool YerelUyar(string etiket, Duvar d)
     {
         if (etiket == "") return true; if (etiket == "#web") return Ayar.Sayfa(d.v);
@@ -180,11 +208,13 @@ partial class GaleriPencere
 
     async Task BirlesikGoster()
     {
-        surum++; int s = surum; var yerel = Suz(); int no = sayfa + 1; var etiket = KatEtiket(); var pix = ayar.pixabay;
+        bool duz = sekme == "duz";
+        surum++; int s = surum; var yerel = duz ? new List<Duvar>() : Suz(); int no = sayfa + 1; var etiket = KatEtiket(); var pix = ayar.pixabay;
         var q = ara.Text.Trim(); string en; if (Sozluk.TryGetValue(q.ToLower(new System.Globalization.CultureInfo("tr-TR")), out en)) q = en;
         kartlar.Children.Clear(); kartlar.Children.Add(T(L.T("Yükleniyor…"), 15, Soluk)); sayfaYazi.Text = L.T("Sayfa ") + no; geri.IsEnabled = ileri.IsEnabled = false; if (kaydir != null) kaydir.ScrollToTop();
         var isler = new List<Task<MagazaSayfa>>();
-        for (int i = 0; i < MagazaVeri.Adlar.Length; i++)
+        if (duz) isler.Add(KaynakGetir(MagazaVeri.Wallhaven, duzKat, q, no, null));
+        else for (int i = 0; i < MagazaVeri.Adlar.Length; i++)
         {
             var m = MagazaVeri.Adlar[i]; var k = KaynakKat(etiket, i); if (k == null || (m == "Pixabay" && string.IsNullOrEmpty(pix))) continue;
             isler.Add(KaynakGetir(m, k, q, no, pix));
